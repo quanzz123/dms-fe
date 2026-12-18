@@ -17,7 +17,7 @@ export default defineConfig(({ mode }) => {
       tailwindcss(),
       tanstackStart(),
       nitro({
-        preset: 'node-server'
+        preset: process.env.VERCEL ? 'vercel' : 'node-server'
       }),
       viteReact()
     ]
