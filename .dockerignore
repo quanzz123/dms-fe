@@ -1,0 +1,12 @@
+node_modules
+.git
+.output
+.tanstack
+.env
+.claude
+.codebuddy
+.continue
+.junie
+.kiro
+.vscode
+reports

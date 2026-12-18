@@ -1,0 +1,143 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+/* Fontsource font imports */
+@import '@fontsource/geist-sans';
+@import '@fontsource/geist-mono';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource-variable/mulish';
+@import '@fontsource-variable/outfit';
+@import '@fontsource-variable/playfair-display';
+@import '@fontsource/merriweather/300.css';
+@import '@fontsource/merriweather/400.css';
+@import '@fontsource/merriweather/700.css';
+@import '@fontsource/architects-daughter/400.css';
+@import '@fontsource-variable/fira-code';
+@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/noto-sans-mono';
+@import '@fontsource/space-mono/400.css';
+@import '@fontsource/space-mono/700.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@import './theme.css';
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Tailwind v4 không còn đặt cursor: pointer mặc định cho button/link */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  a[href],
+  summary,
+  select {
+    cursor: pointer;
+  }
+
+  /* Global scrollbar styling to match ScrollArea */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--muted-foreground);
+  }
+
+  input[data-custom-password-toggle]::-ms-reveal,
+  input[data-custom-password-toggle]::-ms-clear {
+    display: none;
+  }
+
+  input[data-custom-password-toggle]::-webkit-credentials-auto-fill-button,
+  input[data-custom-password-toggle]::-webkit-contacts-auto-fill-button {
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    visibility: hidden;
+  }
+}
+
+/* View Transition Wave Effect */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  /* Ensure the outgoing view (old theme) is beneath */
+  z-index: 0;
+}
+
+::view-transition-new(root) {
+  /* Ensure the incoming view (new theme) is always on top */
+  z-index: 1;
+}
+
+@keyframes reveal {
+  from {
+    /* Use CSS variables for the origin, defaulting to center if not set */
+    clip-path: circle(0% at var(--x, 50%) var(--y, 50%));
+    opacity: 0.7;
+  }
+  to {
+    /* Use CSS variables for the origin, defaulting to center if not set */
+    clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
+    opacity: 1;
+  }
+}
+
+::view-transition-new(root) {
+  /* Apply the reveal animation */
+  animation: reveal 0.4s ease-in-out forwards;
+}
+
+/* Màu bề mặt tách khỏi nền trang (bg-muted) để không bị chìm. Tính từ token theme nên đúng cả sáng lẫn tối.
+   - segment: rãnh của tab dạng nút (TabsList mặc định), đậm hơn nền trang một bậc
+   - table-head: tiêu đề bảng, ánh primary nhạt (như POS)
+   - row-hover: dòng đang rê chuột; row-active: dòng đang mở (dòng chỉ được tick checkbox thì không tô) (vàng kem, tách hẳn khỏi header xanh và hover xám) */
+@theme inline {
+  --color-table-head: color-mix(in oklab, var(--primary) 13%, var(--card));
+  --color-segment: color-mix(in oklab, var(--muted-foreground) 12%, var(--card));
+  --color-row-hover: color-mix(in oklab, var(--muted) 60%, var(--card));
+  --color-row-active: color-mix(in oklab, oklch(0.828 0.189 84.429) 14%, var(--card));
+}
+
+/* Thanh tiến trình chạy qua lại cho màn chờ (AppLoadingScreen, PageLoadingBar) */
+@theme {
+  --animate-loading-bar: loading-bar 1.2s ease-in-out infinite;
+}
+
+@keyframes loading-bar {
+  0% {
+    left: -33%;
+  }
+  100% {
+    left: 100%;
+  }
+}

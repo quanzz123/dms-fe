@@ -1,0 +1,33 @@
+# Blue-Green deployment for nhut-tung-dms-cms-frontend.
+# VITE_API_BASE_URL and VITE_API_TIMEOUT_MS are baked into the client bundle
+# at build time. `docker compose build` reads them as build-args from `.env`
+# in this directory (compose auto-loads it for variable substitution below).
+#
+# Usage:
+#   docker compose -f docker-compose.blue-green.yml build blue
+#   docker compose -f docker-compose.blue-green.yml up -d blue
+
+services:
+  blue:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL}
+        VITE_API_TIMEOUT_MS: ${VITE_API_TIMEOUT_MS}
+    container_name: nhut-tung-dms-cms-blue
+    ports:
+      - '3112:3000'
+    restart: always
+
+  green:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL}
+        VITE_API_TIMEOUT_MS: ${VITE_API_TIMEOUT_MS}
+    container_name: nhut-tung-dms-cms-green
+    ports:
+      - '3113:3000'
+    restart: always
